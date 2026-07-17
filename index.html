@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEO AIM MENU - PREMIUM VERSION</title>
+    <style>
+        /* ==========================================================================
+           1. RESET & BASE STYLES
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: rgba(20, 20, 27, 0.65);
+            --neon-red: #ff3344;
+            --neon-red-glow: rgba(255, 51, 68, 0.4);
+            --neon-orange: #ff7700;
+            --neon-orange-glow: rgba(255, 119, 0, 0.3);
+            --text-main: #ffffff;
+            --text-muted: #8a8d98;
+            --zalo-color: #0068ff;
+            --success-color: #00ff66;
+            --success-glow: rgba(0, 255, 102, 0.4);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 51, 68, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 119, 0, 0.1) 0px, transparent 50%);
+        }
+
+        /* Background grid hiệu ứng Hacker/Cyberpunk */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ẩn scrollbar cho tổng thể nhưng giữ cuộn mượt */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-red);
+            border-radius: 3px;
+        }
+
+        /* ==========================================================================
+           2. COMMON COMPONENTS (GLASSMORPHISM, BUTTONS, TOGGLES)
+           ========================================================================== */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 51, 68, 0.15);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7),
+                        inset 0 0 15px rgba(255, 51, 68, 0.05);
+            z-index: 1;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(255, 51, 68, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8),
+                        0 0 20px var(--neon-red-glow),
+                        inset 0 0 20px rgba(255, 51, 68, 0.1);
+        }
+
+        /* Glow Text hiệu ứng VIP */
+        .glow-text-red {
+            color: var(--neon-red);
+            text-shadow: 0 0 10px var(--neon-red-glow), 0 0 20px var(--neon-red-glow);
+        }
+        .glow-text-orange {
+            color: var(--neon-orange);
+            text-shadow: 0 0 10px var(--neon-orange-glow);
+        }
+
+        /* Thẻ trạng thái VIP */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 102, 0.1);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+        }
+
+        .status-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background-color: var(--success-color);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.7); }
+            70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 6px rgba(0, 255, 102, 0); }
+            100% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(0, 255, 102, 0); }
+        }
+
+        /* Nút cơ bản Premium */
+        .btn-premium {
+            background: linear-gradient(135deg, var(--neon-red), #b3001b);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--neon-red-glow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 51, 68, 0.6);
+            filter: brightness(1.1);
+        }
+
+        .btn-premium:active {
+            transform: translateY(1px);
+        }
+
+        /* Hiệu ứng quét sáng (Shine Effect) cho nút Xác Nhận */
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 30%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.25);
+            transform: rotate(30deg);
+            transition: none;
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { left: -60%; }
+            30% { left: 140%; }
+            100% { left: 140%; }
+        }
+
+        /* Nút phụ liên hệ */
+        .btn-sub {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .btn-sub:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .btn-zalo {
+            border-color: rgba(0, 104, 255, 0.4);
+            color: #70a9ff;
+        }
+        .btn-zalo:hover {
+            background: rgba(0, 104, 255, 0.15);
+            border-color: var(--zalo-color);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0, 104, 255, 0.2);
+        }
+
+        /* Cấu trúc các hàng Toggle Switch */
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .control-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Custom Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-toggle {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #2a2a35;
+            transition: .3s;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .slider-toggle::before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: var(--text-muted);
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider-toggle {
+            background-color: rgba(255, 51, 68, 0.2);
+            border-color: var(--neon-red);
+        }
+
+        input:checked + .slider-toggle::before {
+            transform: translateX(22px);
+            background-color: var(--neon-red);
+            box-shadow: 0 0 8px var(--neon-red);
+        }
+
+        /* Custom Range Slider */
+        .slider-container {
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 3px;
+            background: #2a2a35;
+            outline: none;
+            margin: 6px 0;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--neon-red);
+            cursor: pointer;
+            box-shadow: 0 0 8px var(--neon-red);
+            transition: transform 0.1s;
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Custom Select/Dropdown */
+        .custom-select {
+            background: #1a1a24;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            outline: none;
+            cursor: pointer;
+        }
+        .custom-select:focus {
+            border-color: var(--neon-red);
+        }
+
+        /* Màn hình đóng/mở hiệu ứng mượt */
+        .fade-out {
+            opacity: 0 !important;
+            transform: scale(0.95) !important;
+            pointer-events: none !important;
+        }
+
+        /* ==========================================================================
+           3. PHASE 1: KEY VERIFICATION SCREEN
+           ========================================================================== */
+        #key-screen {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px 25px;
+            text-align: center;
+            position: absolute;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .logo-area {
+            margin-bottom: 25px;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            margin-bottom: 5px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .logo-area h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-area p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 16px 14px 42px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        /* Hiệu ứng Focus cực đẹp */
+        .input-group input:focus {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 15px rgba(255, 51, 68, 0.25),
+                        inset 0 0 8px rgba(255, 51, 68, 0.1);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .input-group .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .input-group input:focus ~ .input-icon {
+            color: var(--neon-red);
+            text-shadow: 0 0 5px var(--neon-red);
+        }
+
+        .sub-buttons-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn-full-width {
+            grid-column: span 2;
+        }
+
+        /* Thông báo lỗi khi nhập sai key */
+        .error-msg {
+            color: var(--neon-red);
+            font-size: 0.85rem;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           4. PHASE 2: MAIN DASHBOARD MENU
+           ========================================================================== */
+        #main-menu {
+            width: 100%;
+            max-width: 550px;
+            padding: 0;
+            overflow: hidden;
+            display: none; /* Mặc định ẩn, hiện sau khi qua màn key */
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* Header Menu */
+        .menu-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 51, 68, 0.15);
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-title-area h2 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .vip-expiry {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Thống số giả lập (FPS, Ping, Speed) */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(255, 51, 68, 0.15);
+            border-bottom: 1px solid rgba(255, 51, 68, 0.15);
+        }
+
+        .stat-item {
+            background: rgba(12, 12, 18, 0.6);
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .stat-item span {
+            display: block;
+            font-weight: bold;
+            color: #fff;
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        /* Nội dung tính năng dạng Tab hoặc Phân khu */
+        .menu-body {
+            padding: 20px;
+            max-height: 480px;
+            overflow-y: auto;
+        }
+
+        .feature-group {
+            margin-bottom: 20px;
+        }
+
+        .feature-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .group-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--neon-orange);
+            margin-bottom: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .group-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 119, 0, 0.3), transparent);
+        }
+
+        /* Footer Menu */
+        .menu-footer {
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid rgba(255, 51, 68, 0.3);
+            color: rgba(255, 51, 68, 0.8);
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn-logout:hover {
+            background: var(--neon-red);
+            color: white;
+            box-shadow: 0 0 10px var(--neon-red-glow);
+        }
+
+        /* ==========================================================================
+           5. MODAL POP-UP (PRICING TABLE)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 500px;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+            padding: 25px;
+            border-color: rgba(255, 119, 0, 0.3);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 12px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-close-modal {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .btn-close-modal:hover {
+            color: var(--neon-red);
+        }
+
+        /* Danh sách bảng giá */
+        .price-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .price-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s;
+        }
+
+        .price-card:hover {
+            background: rgba(255, 119, 0, 0.05);
+            border-color: rgba(255, 119, 0, 0.3);
+            transform: translateX(4px);
+        }
+
+        .price-card.best-seller {
+            background: rgba(255, 51, 68, 0.03);
+            border-color: rgba(255, 51, 68, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-card.best-seller::before {
+            content: "HOT";
+            position: absolute;
+            top: 5px; right: -20px;
+            background: var(--neon-red);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: bold;
+            padding: 2px 20px;
+            transform: rotate(45deg);
+        }
+
+        .pack-info .pack-name {
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .pack-info .pack-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .pack-buy-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pack-price {
+            font-weight: 800;
+            color: var(--neon-orange);
+            font-size: 1.1rem;
+        }
+
+        .price-card.best-seller .pack-price {
+            color: var(--neon-red);
+        }
+
+        .btn-buy-now {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .price-card:hover .btn-buy-now {
+            background: var(--neon-orange);
+            border-color: var(--neon-orange);
+            box-shadow: 0 0 10px var(--neon-orange-glow);
+        }
+
+        .price-card.best-seller:hover .btn-buy-now {
+            background: var(--neon-red);
+            border-color: var(--neon-red);
+            box-shadow: 0 0 10px var(--neon-red-glow);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .sub-buttons-container {
+                grid-template-columns: 1fr;
+            }
+            .btn-full-width {
+                grid-column: span 1;
+            }
+            .menu-header, .menu-body, .menu-footer {
+                padding: 15px;
+            }
+            .price-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .pack-buy-area {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       GIAI ĐOẠN 1: MÀN HÌNH KHÓA (KEY VERIFICATION SCREEN)
+       ========================================================================== -->
+    <div id="key-screen" class="glass-panel">
+        <div class="logo-area">
+            <!-- Icon ổ khóa phát sáng gaming -->
+            <div class="logo-icon">👑</div>
+            <h1 class="glow-text-red">MENU AIM VIP</h1>
+            <p>ADMIN: ANK LÀ PÔ NÔ</p>
+        </div>
+
+        <!-- Form Nhập Key -->
+        <div class="input-group">
+            <span class="input-icon">🔑</span>
+            <input type="text" id="license-key" placeholder="NHẬP KEY MENU AIM TẠI ĐÂY..." autocomplete="off">
+        </div>
+
+        <!-- Khu vực thông báo lỗi -->
+        <div id="error-message" class="error-msg">❌ KEY KHÔNG CHÍNH XÁC HOẶC ĐÃ HẾT HẠN!</div>
+
+        <!-- Nút xác nhận chính -->
+        <button id="btn-verify" class="btn-premium btn-shine" style="width: 100%; margin-bottom: 15px;">
+            XÁC NHẬN KEY
+        </button>
+
+        <!-- 3 Nút chức năng phụ -->
+        <div class="sub-buttons-container">
+            <!-- CHÚ THÍCH CỦA CHUYÊN GIA: Thay link mua key tại href="..." bên dưới -->
+            <a href="https://zalo.me/84388500273" target="_blank" style="text-decoration: none;" class="btn-sub">
+                💬 Liên Hệ ADMIN Mua Key
+            </a>
+            <!-- CHÚ THÍCH CỦA CHUYÊN GIA: Thay link nhóm hỗ trợ Zalo tại href="..." bên dưới -->
+            <a href="https://zalo.me/g/0dzw3ybimem2z8d0mkhi" target="_blank" style="text-decoration: none;" class="btn-sub btn-zalo">
+                📱 Nhóm Zalo Hỗ Trợ
+            </a>
+            <button id="btn-open-pricing" class="btn-sub btn-full-width glow-text-orange" style="border-color: rgba(255,119,0,0.3);">
+                💎 BẢNG GIÁ MENU AIM VIP
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+       GIAI ĐOẠN 2: GIAO DIỆN MENU CHÍNH (MAIN DASHBOARD)
+       ========================================================================== -->
+    <div id="main-menu" class="glass-panel">
+        <!-- Header -->
+        <div class="menu-header">
+            <div class="menu-title-area">
+                <h2 class="glow-text-red">CEO AIM MENU</h2>
+                <div class="vip-expiry">👑 VIP PREMIUM • <span style="color: var(--neon-orange);" id="expiry-date">30 Days Left</span></div>
+            </div>
+            <div class="status-badge">Undetected</div>
+        </div>
+
+        <!-- Thanh thông số Realtime giả lập -->
+        <div class="stats-bar">
+            <div class="stat-item">FPS SYSTEM <span id="val-fps" style="color: var(--success-color);">120</span></div>
+            <div class="stat-item">PING NETWORK <span id="val-ping" style="color: #00bfff;">15 ms</span></div>
+            <div class="stat-item">SCAN RATE <span style="color: var(--neon-orange);">1000Hz</span></div>
+        </div>
+
+        <!-- Thân Menu - Khu vực chứa tính năng Hack/Cheat -->
+        <div class="menu-body">
+            
+            <!-- Nhóm chức năng AIM BOT -->
+            <div class="feature-group">
+                <div class="group-title">🎯 AIMBOT CONFIGURATION</div>
+                
+                <div class="control-row">
+                    <div class="control-label">🤖 Kích hoạt Aimbot VIP</div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-aimbot" checked>
+                        <span class="slider-toggle"></span>
+                    </label>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-label">🔒 Ghìm Tâm Tự Động (Aim Lock)</div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-aimlock">
+                        <span class="slider-toggle"></span>
+                    </label>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span>Độ nhạy AimBot (Sensitivity)</span>
+                        <span id="label-sens" style="color: var(--neon-red);">85%</span>
+                    </div>
+                    <input type="range" min="1" max="100" value="85" class="range-slider" id="slider-sens">
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span>Vùng Quét Tâm (FOV Radius)</span>
+                        <span id="label-fov" style="color: var(--neon-red);">120px</span>
+                    </div>
+                    <input type="range" min="10" max="360" value="120" class="range-slider" id="slider-fov">
+                </div>
+
+                <div class="control-row">
+                    <div class="control-label">🎯 Vị trí ưu tiên ngắm</div>
+                    <select class="custom-select" id="select-target">
+                        <option value="head">Đầu (Headshot)</option>
+                        <option value="neck">Cổ (Neck)</option>
+                        <option value="chest" selected>Ngực (Chest)</option>
+                    </select>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-label">🔥 Ghìm Tâm 100% (No Recoil)</div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-recoil" checked>
+                        <span class="slider-toggle"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Nhóm chức năng ESP / X-RAY -->
+            <div class="feature-group">
+                <div class="group-title">👁️ ESP & VISUALS (X-RAY)</div>
+
+                <div class="control-row">
+                    <div class="control-label">🦴 Hiện Khung Xương (Skeleton)</div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-esp-box">
+                        <span class="slider-toggle"></span>
+                    </label>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-label">📏 Hiện Khoảng Cách (Distance)</div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-esp-dist" checked>
+                        <span class="slider-toggle"></span>
+                    </label>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-label">❤️ Hiện Thanh Máu Địch (HP Bar)</div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-esp-hp" checked>
+                        <span class="slider-toggle"></span>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="menu-footer">
+            <div>Bản quyền thuộc © CEO MENU DEVS 2026</div>
+            <button id="btn-logout" class="btn-logout">Đăng xuất</button>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+       MODAL: BẢNG GIÁ PREMIUM POP-UP
+       ========================================================================== -->
+    <div id="pricing-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 class="glow-text-orange">💎 BẢNG GIÁ AIM</h3>
+                <button id="btn-close-pricing" class="btn-close-modal">&times;</button>
+            </div>
+            
+            <div class="price-grid">
+                <!-- Gói Ngày -->
+                <div class="price-card">
+                    <div class="pack-info">
+                        <div class="pack-name">Gói AIM (1 Tuần)</div>
+                        <div class="pack-desc">Có thể chơi 1 trong các AIM sau đây (AIM CỔ - AIM ĐẦU - AIM BODY - AIM MAGIC BULLET - AIM XUYÊN GIÁP - AIM CỔ ANTENT)</div>
+                    </div>
+                    <div class="pack-buy-area">
+                        <div class="pack-price">50.000đ</div>
+                        <!-- CHÚ THÍCH: Có thể đổi thẻ <a> hoặc liên kết chuyển khoản tại đây -->
+                        <button class="btn-buy-now" onclick="alert('Vui lòng liên hệ Admin qua Zalo/Telegram để giao dịch gói Ngày!')">Mua</button>
+                    </div>
+                </div>
+
+                <!-- Gói Tuần -->
+                <div class="price-card">
+                    <div class="pack-info">
+                        <div class="pack-name">Gói AIM (1 Tháng)</div>
+                        <div class="pack-desc">CHƠI ĐƯỢC TẤT CẢ CÁC AIM SAU ĐÂY (AIM CỔ - AIM ĐẦU - AIM BODY - AIM MAGIC BULLET - AIM XUYÊN GIÁP - AIM CỔ ANTENT)</div>
+                    </div>
+                    <div class="pack-buy-area">
+                        <div class="pack-price">100.000đ</div>
+                        <button class="btn-buy-now" onclick="alert('Vui lòng liên hệ Admin qua Zalo/Telegram để giao dịch gói Tuần!')">Mua</button>
+                    </div>
+                </div>
+
+                <!-- Gói Tháng (Best Seller) -->
+                <div class="price-card best-seller">
+                    <div class="pack-info">
+                        <div class="pack-name" style="color: var(--neon-red);">Gói AIM (1 NĂM)</div>
+                        <div class="pack-desc">CHƠI ĐƯỢC TẤT CẢ CÁC AIM SAU ĐÂY (AIM CỔ - AIM ĐẦU - AIM BODY - AIM MAGIC BULLET - AIM XUYÊN GIÁP - AIM CỔ ANTENT)</div>
+                    </div>
+                    <div class="pack-buy-area">
+                        <div class="pack-price">300.000đ</div>
+                        <button class="btn-buy-now" onclick="alert('Vui lòng liên hệ Admin qua Zalo/Telegram để giao dịch gói Tháng!')">Mua</button>
+                    </div>
+                </div>
+
+                <!-- Gói Vĩnh Viễn -->
+                <div class="price-card">
+                    <div class="pack-info">
+                        <div class="pack-name" style="color: #gold;">Gói AIM (Vĩnh Viễn)</div>
+                        <div class="pack-desc">CHƠI ĐƯỢC TẤT CẢ CÁC AIM SAU ĐÂY (AIM CỔ - AIM ĐẦU - AIM BODY - AIM MAGIC BULLET - AIM XUYÊN GIÁP - AIM CỔ ANTENT)</div>
+                    </div>
+                    <div class="pack-buy-area">
+                        <div class="pack-price">400.000đ</div>
+                        <button class="btn-buy-now" onclick="alert('Vui lòng liên hệ Admin qua Zalo/Telegram để giao dịch gói Vĩnh Viễn!')">Mua</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+       6. JAVASCRIPT LOGIC
+       ========================================================================== -->
+    <script>
+        // Cấu hình Key mặc định cho bản VIP
+        const CORRECT_KEY = "CEOMENUVIP";
+
+        // DOM Elements
+        const keyScreen = document.getElementById('key-screen');
+        const mainMenu = document.getElementById('main-menu');
+        const licenseInput = document.getElementById('license-key');
+        const btnVerify = document.getElementById('btn-verify');
+        const errorMsg = document.getElementById('error-message');
+        
+        const btnOpenPricing = document.getElementById('btn-open-pricing');
+        const btnClosePricing = document.getElementById('btn-close-pricing');
+        const pricingModal = document.getElementById('pricing-modal');
+        const btnLogout = document.getElementById('btn-logout');
+
+        // Elements điều khiển Slider
+        const sliderSens = document.getElementById('slider-sens');
+        const labelSens = document.getElementById('label-sens');
+        const sliderFov = document.getElementById('slider-fov');
+        const labelFov = document.getElementById('label-fov');
+
+        /* ==========================================
+           Xử lý logic Xác minh Key (Giai đoạn 1 -> 2)
+           ========================================== */
+        btnVerify.addEventListener('click', performVerification);
+
+        // Hỗ trợ ấn phím Enter để kích hoạt luôn cho nhanh
+        licenseInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performVerification();
+            }
+        });
+
+        function performVerification() {
+            const userKey = licenseInput.value.trim();
+            
+            if (userKey === CORRECT_KEY) {
+                // Ẩn thông báo lỗi nếu có
+                errorMsg.style.display = 'none';
+                
+                // Hiệu ứng biến mất mượt mà (Fade Out) cho màn hình khóa
+                keyScreen.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    keyScreen.style.display = 'none';
+                    
+                    // Kích hoạt hiển thị Menu chính (Fade In)
+                    mainMenu.style.display = 'block';
+                    // Trigger reflow để kích hoạt hiệu ứng CSS transition mượt mà
+                    mainMenu.offsetHeight; 
+                    mainMenu.style.opacity = '1';
+                    mainMenu.style.transform = 'scale(1)';
+                    
+                    // Khởi chạy các chỉ số nhảy liên tục cho sinh động
+                    startSimulatedStats();
+                }, 500);
+            } else {
+                // Hiển thị thông báo lỗi khi nhập sai
+                errorMsg.style.display = 'block';
+                // Tạo hiệu ứng rung lắc nhẹ khi lỗi
+                licenseInput.style.borderColor = 'var(--neon-red)';
+                setTimeout(() => {
+                    licenseInput.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                }, 1000);
+            }
+        }
+
+        /* ==========================================
+           Xử lý Đăng xuất (Quay lại màn hình Key)
+           ========================================== */
+        btnLogout.addEventListener('click', () => {
+            mainMenu.style.opacity = '0';
+            mainMenu.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                mainMenu.style.display = 'none';
+                
+                // Hiển thị lại màn hình nhập Key ban đầu
+                keyScreen.style.display = 'block';
+                keyScreen.offsetHeight;
+                keyScreen.classList.remove('fade-out');
+                licenseInput.value = ''; // Xóa sạch dữ liệu ô nhập cũ
+            }, 500);
+        });
+
+        /* ==========================================
+           Xử lý Bật/Tắt Modal Bảng Giá VIP
+           ========================================== */
+        btnOpenPricing.addEventListener('click', () => {
+            pricingModal.classList.add('active');
+        });
+
+        btnClosePricing.addEventListener('click', () => {
+            pricingModal.classList.remove('active');
+        });
+
+        // Tự động tắt modal nếu click ra vùng trống bên ngoài bảng giá
+        pricingModal.addEventListener('click', (e) => {
+            if (e.target === pricingModal) {
+                pricingModal.classList.remove('active');
+            }
+        });
+
+        /* ==========================================
+           Đồng bộ dữ liệu Text hiển thị khi kéo Slider
+           ========================================== */
+        sliderSens.addEventListener('input', (e) => {
+            labelSens.innerText = e.target.value + '%';
+        });
+
+        sliderFov.addEventListener('input', (e) => {
+            labelFov.innerText = e.target.value + 'px';
+        });
+
+        /* ==========================================
+           Hàm giả lập thông số Realtime (FPS & PING)
+           ========================================== */
+        function startSimulatedStats() {
+            const fpsEl = document.getElementById('val-fps');
+            const pingEl = document.getElementById('val-ping');
+            
+            setInterval(() => {
+                // Giả lập FPS dao động mượt từ 115 đến 120
+                const randomFps = Math.floor(Math.random() * (120 - 115 + 1)) + 115;
+                fpsEl.innerText = randomFps;
+                
+                // Giả lập Ping mạng dao động nhỏ từ 12ms đến 18ms
+                const randomPing = Math.floor(Math.random() * (18 - 12 + 1)) + 12;
+                pingEl.innerText = randomPing + ' ms';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
